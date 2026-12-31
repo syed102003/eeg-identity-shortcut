@@ -85,13 +85,17 @@ At Epoch 0 (random initialization, `no-EA`), representations start at `CS = 0.59
 
 ## 6. Figures
 
+![Shortcut dynamics across SSL pretraining epochs](figures/fig1_shortcut_dynamics.png)
+
+![Invariance-information Pareto frontier across adversarial strengths](figures/fig3_pareto_frontier.png)
+
 - **Generated figures (300 DPI, under `figures/`):**
-  - `fig1_shortcut_dynamics.png`: Epoch trajectories (`{0, 4, 8, 12, 16}`) of task accuracy, verification AUC, `R^2_ERD`, `R^2_1/f`, and effective rank.
-  - `fig2_main_comparison.png`: Main cross-subject, within-subject, identity, and spectral comparison across `no-EA` and `+EA`.
-  - `fig3_pareto_frontier.png`: Invariance-information Pareto sweep across `lambda_adv`.
-  - `fig4_subspace_and_geometry.png`: Quarantine subspace audit, cosine vs. MLP leakage gap, and effective rank.
-  - `fig5_cross_dataset_ea.png`: Zero-shot and Day 1 -> Day 2 BNCI2014-001 transfer.
-  - `fig6_ablations.png`: Spatial-dropout and spectral-branch ablation results.
+  - [`figures/fig1_shortcut_dynamics.png`](figures/fig1_shortcut_dynamics.png): Epoch trajectories (`{0, 4, 8, 12, 16}`) of task accuracy, verification AUC, `R^2_ERD`, `R^2_1/f`, and effective rank.
+  - [`figures/fig2_main_comparison.png`](figures/fig2_main_comparison.png): Main cross-subject, within-subject, identity, and spectral comparison across `no-EA` and `+EA`.
+  - [`figures/fig3_pareto_frontier.png`](figures/fig3_pareto_frontier.png): Invariance-information Pareto sweep across `lambda_adv`.
+  - [`figures/fig4_subspace_and_geometry.png`](figures/fig4_subspace_and_geometry.png): Quarantine subspace audit, cosine vs. MLP leakage gap, and effective rank.
+  - [`figures/fig5_cross_dataset_ea.png`](figures/fig5_cross_dataset_ea.png): Zero-shot and Day 1 -> Day 2 BNCI2014-001 transfer.
+  - [`figures/fig6_ablations.png`](figures/fig6_ablations.png): Spatial-dropout and spectral-branch ablation results.
 
 ## 7. Repository Structure
 
@@ -105,13 +109,24 @@ eeg-identity-shortcut/
 │   └── experiment_config.json
 ├── data/
 │   ├── README.md
-│   └── raw/
+│   └── processed/
+│       ├── bnci2014_meta.json
+│       └── eegmmidb_meta.json
 ├── src/
 │   ├── data/
+│   │   ├── download_and_prepare.py
+│   │   ├── preprocessing.py
+│   │   └── splits.py
 │   ├── models/
+│   │   ├── baselines.py
+│   │   └── encoder.py
 │   ├── training/
+│   │   └── trainer.py
 │   ├── evaluation/
+│   │   ├── classical.py
+│   │   └── metrics.py
 │   └── utils/
+│       └── env_log.py
 ├── experiments/
 │   ├── run_main_experiments.py
 │   ├── analyze_results.py
@@ -119,8 +134,31 @@ eeg-identity-shortcut/
 ├── results/
 │   ├── environment.json
 │   ├── raw/
+│   │   ├── baselines_ea.csv
+│   │   ├── baselines_noea.csv
+│   │   ├── ssl_dynamics_ea.csv
+│   │   ├── ssl_dynamics_noea.csv
+│   │   ├── ssl_main_ea.csv
+│   │   ├── ssl_main_noea.csv
+│   │   └── ssl_pareto_ablations_noea.csv
 │   └── processed/
+│       ├── analysis_status.json
+│       ├── paired_tests_ea.csv
+│       ├── paired_tests_noea.csv
+│       ├── summary_ablations_noea.csv
+│       ├── summary_baselines_ea.csv
+│       ├── summary_baselines_noea.csv
+│       ├── summary_dynamics_ea.csv
+│       ├── summary_dynamics_noea.csv
+│       ├── summary_ssl_main_ea.csv
+│       └── summary_ssl_main_noea.csv
 ├── figures/
+│   ├── fig1_shortcut_dynamics.png
+│   ├── fig2_main_comparison.png
+│   ├── fig3_pareto_frontier.png
+│   ├── fig4_subspace_and_geometry.png
+│   ├── fig5_cross_dataset_ea.png
+│   └── fig6_ablations.png
 ├── notebooks/
 │   ├── colab_t4_runner.md
 │   └── run_colab_t4.ipynb
@@ -136,13 +174,27 @@ eeg-identity-shortcut/
 
 ## 8. Installation and Reproduction
 
+Create and activate a virtual environment, then install dependencies (install the CPU PyTorch wheel on CPU-only machines, or the matching CUDA build on GPU machines):
+
 ```text
 python -m venv .venv
+pip install --index-url https://download.pytorch.org/whl/cpu torch
 pip install -r requirements.txt
 python -u -m unittest tests.test_pipeline
-python -u -m src.data.download_and_prepare
-python -u -m experiments.run_main_experiments --stage baselines --folds 0 1 2 --seeds 20261229 --tag noea
-python -u -m experiments.run_main_experiments --stage baselines --folds 0 1 2 --seeds 20261229 --use-ea --tag ea
+```
+
+Download and preprocess the two retained datasets explicitly (avoiding `--dataset all`, which defaults to also pulling `lee2019`):
+
+```text
+python -u -m src.data.download_and_prepare --dataset bnci2014
+python -u -m src.data.download_and_prepare --dataset eegmmidb
+```
+
+Run the exact 82-run benchmark protocol (`--epochs 16`, `--sup-epochs 10`, `--seeds 20261229`; note that CLI defaults are `--epochs 20` and `--sup-epochs 15`):
+
+```text
+python -u -m experiments.run_main_experiments --stage baselines --folds 0 1 2 --seeds 20261229 --sup-epochs 10 --tag noea
+python -u -m experiments.run_main_experiments --stage baselines --folds 0 1 2 --seeds 20261229 --sup-epochs 10 --use-ea --tag ea
 python -u -m experiments.run_main_experiments --stage ssl_main --folds 0 1 2 --seeds 20261229 --epochs 16 --tag noea
 python -u -m experiments.run_main_experiments --stage ssl_main --folds 0 1 2 --seeds 20261229 --epochs 16 --use-ea --tag ea
 python -u -m experiments.run_main_experiments --stage pareto_ablations --folds 0 1 --seeds 20261229 --epochs 16 --tag noea
@@ -150,7 +202,7 @@ python -u -m experiments.analyze_results
 python -u -m experiments.generate_figures
 ```
 
-All runners support safe resume by reading completed keys from CSVs in `results/raw/`. See [docs/reproducibility.md](docs/reproducibility.md) and [notebooks/colab_t4_runner.md](notebooks/colab_t4_runner.md) for optional Google Colab T4 scaling. Note that `notebooks/run_colab_t4.ipynb` has been statically validated (`nbformat 4`, AST-clean) but was **not** executed on a live T4 GPU in this release.
+All runners support safe resume by reading completed keys from CSVs in [`results/raw/`](results/raw/), with aggregated summaries and paired Wilcoxon tests saved in [`results/processed/`](results/processed/). Additional documentation: [protocol](docs/protocol.md), [architecture and math](docs/architecture_and_math.md), [reproducibility guide](docs/reproducibility.md), [progress log](docs/progress_log.md), and [Colab T4 runner](notebooks/colab_t4_runner.md). Note that [`notebooks/run_colab_t4.ipynb`](notebooks/run_colab_t4.ipynb) has been statically validated (`nbformat 4`, AST-clean) but was **not** executed on a live T4 GPU in this release.
 
 ## 9. Hardware and Environment
 

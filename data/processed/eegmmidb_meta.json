@@ -1,0 +1,18 @@
+{
+  "dataset": "PhysioNet_EEGMMIDB",
+  "subjects_clean": 103,
+  "excluded_subjects": [
+    38,
+    88,
+    89,
+    92,
+    100,
+    104
+  ],
+  "total_trials": 9255,
+  "lr_mi_trials": 4620,
+  "failed_files": [
+    "S058R08.edf: [Errno 2] No such file or directory: 'C:\\\\Users\\\\user\\\\AppData\\\\Local\\\\Temp\\\\tmp6fslzze_\\\\S058R08.edf'"
+  ],
+  "size_mb": 345.81
+}

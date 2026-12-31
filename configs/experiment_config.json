@@ -1,0 +1,58 @@
+{
+  "project_name": "eeg-identity-shortcut",
+  "seed_base": 20261229,
+  "channels_22": [
+    "Fz", "FC3", "FC1", "FCz", "FC2", "FC4",
+    "C5", "C3", "C1", "Cz", "C2", "C4", "C6",
+    "CP3", "CP1", "CPz", "CP2", "CP4",
+    "P1", "Pz", "P2", "POz"
+  ],
+  "preprocessing": {
+    "target_sfreq": 160,
+    "bandpass_low": 0.5,
+    "bandpass_high": 45.0,
+    "butter_order": 4,
+    "window_start_sec": 0.5,
+    "window_end_sec": 3.5,
+    "window_samples": 480,
+    "apply_car": true,
+    "robust_clip_sigma": 8.0,
+    "eegmmidb_excluded_subjects": [38, 88, 89, 92, 100, 104],
+    "eegmmidb_pretrain_runs": [4, 6, 8, 10, 12, 14],
+    "eegmmidb_lr_mi_runs": [4, 8, 12],
+    "bnci2014_subjects": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "lee2019_subjects": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+  },
+  "model": {
+    "hidden_dim": 192,
+    "z_inv_dim": 96,
+    "z_id_dim": 48,
+    "mask_ratio": 0.4,
+    "patch_size": 40,
+    "dropout": 0.2,
+    "temperature": 0.2,
+    "spatial_dropout_prob": 0.15,
+    "freq_mask_prob": 0.15,
+    "noise_std": 0.05
+  },
+  "loss_weights": {
+    "default_lambda_adv": 0.25,
+    "lambda_id": 0.5,
+    "lambda_orth": 0.5,
+    "lambda_var": 0.5,
+    "lambda_cov": 0.1,
+    "pareto_lambdas": [0.0, 0.05, 0.25, 0.75, 1.5]
+  },
+  "training": {
+    "n_folds": 5,
+    "seeds": [20261229, 20261230, 20261231],
+    "screening_folds": [0, 1, 2],
+    "screening_seeds": [20261229, 20261230],
+    "ssl_epochs": 25,
+    "sup_epochs": 40,
+    "batch_size": 256,
+    "lr": 0.0015,
+    "weight_decay": 0.0001,
+    "probe_every_epochs": 5
+  }
+}

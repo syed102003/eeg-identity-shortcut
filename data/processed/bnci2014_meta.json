@@ -1,0 +1,9 @@
+{
+  "dataset": "BNCI2014_001",
+  "subjects": 9,
+  "sessions_per_subject": 2,
+  "total_lr_trials": 2592,
+  "artifact_flagged": 246,
+  "failed_files": [],
+  "size_mb": 96.82
+}

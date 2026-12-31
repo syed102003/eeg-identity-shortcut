@@ -1,0 +1,16 @@
+{
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "torch": "2.16.0+cpu",
+  "cuda_available": false,
+  "torch_num_threads": 6,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "mne": "1.13.2",
+  "pyriemann": "0.12",
+  "disk_free_gb": 5.26
+}

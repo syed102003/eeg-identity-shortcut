@@ -2,8 +2,6 @@
 
 Independent computational neuroscience and representation-learning study by **Syed Abdul Manan** (Department of Artificial Intelligence and Machine Learning, New Horizon College of Engineering, Bengaluru, India; `syedabdulmannan103@gmail.com`).
 
-> **Publication status:** The included IEEE-style two-column PDF ([manuscript/ieee_manuscript.pdf](manuscript/ieee_manuscript.pdf)) is an independent research manuscript prepared for supervisor review and open dissemination. It has **not** been submitted to, peer-reviewed by, or accepted by IEEE, and implies no endorsement or collaboration with UCL Gatsby or KAUST.
-
 ## 1. Research Motivation and Problem Statement
 
 Self-supervised learning (SSL) on multi-subject EEG frequently learns subject identity as a dominant low-frequency shortcut because inter-individual skull geometry, electrode impedance, and aperiodic `1/f` spectral slope produce far higher variance than subtle within-trial sensorimotor event-related desynchronization (ERD). Two competing remedies dominate recent discussions: **erasing** subject identity from a shared representation (adversarial gradient reversal or within-subject contrasting) versus **quarantining** identity into a dedicated auxiliary subspace (`z_id`) kept orthogonal to an invariant task subspace (`z_inv`).
@@ -85,11 +83,9 @@ At Epoch 0 (random initialization, `no-EA`), representations start at `CS = 0.59
 - **2D log-STFT branch amplifies the shortcut:** Ablating the spectral CNN branch from `mae` (`mae_no_spectral`, Folds 0-1) cuts `vAUC` (`0.788 -> 0.745`), MLP `vAUC` (`0.818 -> 0.767`), `R^2_1/f` (`0.922 -> 0.829`), and **raises** cross-subject task accuracy (`0.516 -> 0.542`).
 - **Finite-fold statistical power:** With `n = 3` folds, the two-sided Wilcoxon signed-rank test has a mathematical minimum `p = 2/2^3 = 0.25`. Standardized paired effect sizes (`d_z`) are reported transparently without overclaiming significance.
 
-## 6. Manuscript and Figures
+## 6. Figures
 
-- **IEEE-style PDF manuscript:** [manuscript/ieee_manuscript.pdf](manuscript/ieee_manuscript.pdf)
-- **LaTeX source:** [manuscript/ieee_manuscript.tex](manuscript/ieee_manuscript.tex)
-- **Generated figures (300 DPI, under `figures/` and `manuscript/assets/`):**
+- **Generated figures (300 DPI, under `figures/`):**
   - `fig1_shortcut_dynamics.png`: Epoch trajectories (`{0, 4, 8, 12, 16}`) of task accuracy, verification AUC, `R^2_ERD`, `R^2_1/f`, and effective rank.
   - `fig2_main_comparison.png`: Main cross-subject, within-subject, identity, and spectral comparison across `no-EA` and `+EA`.
   - `fig3_pareto_frontier.png`: Invariance-information Pareto sweep across `lambda_adv`.
@@ -130,16 +126,12 @@ eeg-identity-shortcut/
 │   └── run_colab_t4.ipynb
 ├── tests/
 │   └── test_pipeline.py
-├── docs/
-│   ├── architecture_and_math.md
-│   ├── progress_log.md
-│   ├── protocol.md
-│   ├── references.md
-│   └── reproducibility.md
-└── manuscript/
-    ├── ieee_manuscript.tex
-    ├── ieee_manuscript.pdf
-    └── assets/
+└── docs/
+    ├── architecture_and_math.md
+    ├── progress_log.md
+    ├── protocol.md
+    ├── references.md
+    └── reproducibility.md
 ```
 
 ## 8. Installation and Reproduction
@@ -170,8 +162,7 @@ All 82 benchmark and ablation runs completed on CPU (`AMD64 Family 23 Model 96`,
 - CPU compute budget restricted training to 16 epochs and a 206,592-parameter encoder with frozen linear/MLP probes (no end-to-end fine-tuning or comparison to 10M+ EEG foundation models).
 - BNCI2014-001 contains only 9 subjects; Lee2019_MI was excluded locally due to `1.74 MB/s` download bandwidth.
 - One transient run (`S058R08.edf`) was missing from EEGMMIDB (617/618 runs succeeded).
-- No claim of IEEE publication, peer review, or institutional endorsement (UCL Gatsby / KAUST) is implied.
 
 ## 11. References and Acknowledgements
 
-Full verified references are listed in [docs/references.md](docs/references.md) and inside [manuscript/ieee_manuscript.pdf](manuscript/ieee_manuscript.pdf). Dataset access is gratefully acknowledged to PhysioNet (EEGMMIDB, ODC-By v1.0) and TU Graz / BCI Competition IV (BNCI2014-001, CC BY-ND 4.0). Source code is released under the MIT License ([LICENSE](LICENSE)).
+Full verified references are listed in [docs/references.md](docs/references.md). Dataset access is gratefully acknowledged to PhysioNet (EEGMMIDB, ODC-By v1.0) and TU Graz / BCI Competition IV (BNCI2014-001, CC BY-ND 4.0). Source code is released under the MIT License ([LICENSE](LICENSE)).

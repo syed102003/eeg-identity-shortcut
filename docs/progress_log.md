@@ -2,7 +2,7 @@
 
 **Timestamp:** 2026-12-31 IST  
 **Repository:** `C:\Users\user\OneDrive\Desktop\Project-p\eeg-identity-shortcut`  
-**Status:** Complete. All 82/82 benchmark and ablation runs, statistical analyses, 6 figures, unit tests (8/8), and IEEE-style manuscript PDF are finalized and verified.
+**Status:** Complete. All 82/82 benchmark and ablation runs, statistical analyses, 6 figures, and unit tests (8/8) are finalized and verified.
 
 ## 1. Preserved Existing Artifacts
 
@@ -31,9 +31,8 @@ CSV per-run checkpointing was used throughout; `results/checkpoints/` intentiona
 
 Google Drive/Colab hit a login boundary in the browser session; all remaining benchmark and ablation runs were completed cleanly on local CPU (`OMP_NUM_THREADS=4`). `notebooks/run_colab_t4.ipynb` is validated (`nbformat 4`, AST-clean, zero comments) for optional T4 scaling, and explicitly noted as not executed on a live T4 GPU.
 
-## 4. Analysis, Figures, and Manuscript
+## 4. Analysis and Figures
 
 - Statistical summaries and paired tests saved under `results/processed/` (`summary_baselines_{noea,ea}.csv`, `summary_ssl_main_{noea,ea}.csv`, `paired_tests_{noea,ea}.csv`, `summary_dynamics_{noea,ea}.csv`, `summary_ablations_noea.csv`, `analysis_status.json`).
-- Six 300 DPI PNG figures generated and mirrored under `figures/` and `manuscript/assets/`.
-- IEEE-style two-column research manuscript compiled cleanly from `manuscript/ieee_manuscript.tex` to `manuscript/ieee_manuscript.pdf` with zero `Overfull \hbox` warnings and explicit non-IEEE-published disclaimer.
+- Six 300 DPI PNG figures generated under `figures/`.
 - Repository documentation completed: `README.md`, `data/README.md`, and `docs/*.md`.
